@@ -22,7 +22,7 @@ slots();return;
 }
 let message='Oi Ana! Quero solicitar um horário.\nNome: '+data.name.trim()+'\nWhatsApp: '+data.phone.trim()+'\nData de nascimento: '+formatDate(data.birth)+'\nProcedimento: '+data.service+'\nData: '+formatDate(data.date)+'\nHorário: '+data.time+'\nPode confirmar a disponibilidade?';
 $('#status').textContent='Abrindo o WhatsApp da Ana. Envie a mensagem para confirmar sua solicitação.';
-window.location.href='https://wa.me/5547996544732?text='+encodeURIComponent(message);
+window.location.href=window.anaWhatsAppUrl(message);
 });
 slots();
 const shareButton=document.querySelector('#share');shareButton.onclick=async()=>{let url=location.href.split('#')[0],s=document.querySelector('#share-status');if(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)){s.textContent='Publique o site para compartilhar um link acessível aos clientes.';return}try{if(navigator.share){await navigator.share({title:'Studio Ana Paula Alves',url});return}if(navigator.clipboard){await navigator.clipboard.writeText(url);s.textContent='Link copiado.';return}}catch(e){if(e.name==='AbortError')return} s.textContent='Link do site: '+url};
